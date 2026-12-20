@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6dac7">
+<title>Sebastian Coteanu · Career Metro</title>
+<meta name="description" content="Explore Sebastian Coteanu’s experience in software engineering on two miniature metro lines, from the University of Bucharest to Cresta.">
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="views/0-0.webp" as="image" media="(min-aspect-ratio: 74/100)">
+<link rel="preload" href="views/p-0.webp" as="image" media="(max-aspect-ratio: 74/100)">
+<link rel="modulepreload" href="three.js">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231355ed'/%3E%3Cpath d='M8 24V9l8 9 8-9v15' stroke='white' fill='none' stroke-width='3.2'/%3E%3C/svg%3E">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+ <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3 6 8 6q1 .7 2 0l8-6"/></symbol>
+ <symbol id="i-download" viewBox="0 0 24 24"><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M12 3v12m-5-5 5 5 5-5"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/></symbol>
+ <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.9 13.67A9.1 9.1 0 0 1 10.36 3.1a9.1 9.1 0 1 0 10.54 10.57Z"/></symbol>
+ <symbol id="i-cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+ <symbol id="i-fit" viewBox="0 0 24 24"><path d="M3 9V5a2 2 0 0 1 2-2h4m6 0h4a2 2 0 0 1 2 2v4m0 6v4a2 2 0 0 1-2 2h-4m-6 0H5a2 2 0 0 1-2-2v-4"/><circle cx="12" cy="12" r="3.3"/></symbol>
+ <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></symbol>
+ <symbol id="i-collapse" viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6"/></symbol>
+ <symbol id="i-zoom" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+ <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M5.9 5a1.7 1.7 0 0 1 2.6-1.45l11.2 7a1.7 1.7 0 0 1 0 2.9l-11.2 7A1.7 1.7 0 0 1 5.9 19Z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+ <symbol id="i-before" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+ <symbol id="i-after" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+ <symbol id="i-map" viewBox="0 0 24 24"><path d="m2 6 6-3 8 3 6-3v15l-6 3-8-3-6 3ZM8 3v15m8-12v15"/></symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2"/></symbol>
+</svg>
+<main id="stage" aria-label="Career Metro">
+ <div id="land" aria-hidden="true">
+  <img id="first" src="views/0-0.webp" fetchpriority="high" alt="">
+  <canvas id="city"></canvas>
+ </div>
+ <div id="fade"></div>
+ <div id="markers" role="group" aria-label="Station markers"></div>
+ <header>
+  <div class="brand"><h1>Sebastian Coteanu</h1><p>Senior Software Engineer</p></div>
+  <nav aria-label="Portfolio">
+    <button id="theme" class="top-icon" aria-label="Switch to evening" title="Switch to evening"><svg><use href="#i-moon"/></svg></button>
+    <button id="contact" aria-label="Contact"><svg><use href="#i-mail"/></svg><span>Contact</span></button>
+    <a class="download" href="Sebastian-Coteanu-CV.pdf" download aria-label="Download CV"><span>Download CV</span><svg><use href="#i-download"/></svg></a>
+    <button id="fullscreen" class="top-icon" type="button" aria-label="Enter fullscreen" title="Enter fullscreen" aria-pressed="false" aria-keyshortcuts="F"><svg><use href="#i-expand"/></svg></button>
+  </nav>
+ </header>
+ <div id="viewHint" role="status"></div>
+ <section id="info" class="panel" aria-labelledby="stationName">
+  <div id="line"><b class="badge" id="lineId">M1</b><span id="lineTitle">Experience</span></div>
+  <button id="hide" class="small" title="Hide station details" aria-label="Hide station details"><svg><use href="#i-cross"/></svg></button>
+  <div id="summary" aria-live="polite" aria-atomic="true">
+   <h2 id="stationName">Cresta</h2>
+   <div id="role">Senior Software Engineer</div>
+   <div id="period">Jul 2025 – Present</div>
+  </div>
+  <div id="tags"></div>
+  <button id="more"><span>View experience</span><svg><use href="#i-zoom"/></svg></button>
+ </section>
+ <button id="show" class="panel" hidden><span class="badge">M1</span><span>Cresta</span></button>
+ <div class="legend panel" role="group" aria-label="Metro lines">
+  <button data-line="0" aria-label="Experience stations"><span class="badge">M1</span>Experience</button>
+  <button data-line="1" class="education" aria-label="Education stations"><span class="badge">M2</span>Education</button>
+ </div>
+ <button id="map" class="panel" title="All stations" aria-label="All stations"><svg><use href="#i-map"/></svg></button>
+ <nav id="controls" aria-label="Travel between stations">
+  <button id="prev" title="Previous station" aria-label="Previous station"><svg><use href="#i-before"/></svg></button>
+  <button id="tour"><svg><use href="#i-play"/></svg><span>Guided tour</span></button>
+  <button id="next" title="Next station" aria-label="Next station"><svg><use href="#i-after"/></svg></button>
+ </nav>
+ <nav id="tools" aria-label="Camera">
+  <button id="fit" class="panel" title="Reset view" aria-label="Reset view"><svg><use href="#i-fit"/></svg><span>Overview</span></button>
+  <div class="panel zoom">
+    <button id="plus" aria-label="Zoom in" title="Zoom in"><svg><use href="#i-zoom"/></svg></button>
+    <button id="minus" aria-label="Zoom out" title="Zoom out"><svg><use href="#i-minus"/></svg></button>
+  </div>
+ </nav>
+ <dialog id="dialog" aria-labelledby="dialogTitle">
+  <button id="dismiss" class="small" aria-label="Close"><svg><use href="#i-cross"/></svg></button>
+  <div id="modal"></div>
+ </dialog>
+ <noscript>To explore the metro, enable JavaScript. You can also download the PDF above.</noscript>
+</main>
+<script type="module" src="app.js"></script>
+</body></html>
