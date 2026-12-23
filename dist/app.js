@@ -115,7 +115,7 @@ $('#more').onclick=()=>{
 };
 $('#contact').onclick=()=>{
  const mail='sebastiancoteanu@gmail.com';
- openDialog('<h2 id="dialogTitle">Contact</h2><h3>Sebastian Coteanu</h3><div class="date">Bucharest, Romania</div><div class="email"><a href="mailto:'+mail+'">'+mail+'</a><button aria-label="Copy email address" title="Copy email address">'+icon('copy')+'</button></div><div id="copyNote" aria-live="polite"></div>');
+ openDialog('<h2 id="dialogTitle">Contact</h2><h3>Sebastian Coteanu</h3><div class="date">Bucharest, Romania</div><div class="email"><a href="mailto:'+mail+'">'+mail+'</a><button aria-label="Copy email address" title="Copy email address">'+icon('copy')+'</button></div><div id="copyNote" aria-live="polite"></div><a class="all" href="https://www.linkedin.com/in/coteanu-sebastian/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:#0a66c2;stroke:none"><rect width="24" height="24" rx="4"/><circle cx="5.6" cy="5.7" r="1.9" fill="white"/><path fill="white" d="M4 9h3.2v11H4zm5.4 0h3.1v1.5c1.6-2.9 7.6-2.8 7.6 2.8V20h-3.3v-6c0-3.1-4.1-3.1-4.1.1V20H9.4z"/></svg>LinkedIn <span aria-hidden="true">↗</span></a>');
  $('.email button').onclick=async()=>{
   try{await navigator.clipboard.writeText(mail);$('#copyNote').textContent='Email address copied.'}
   catch{const range=document.createRange();range.selectNodeContents($('.email a'));const s=window.getSelection();s.removeAllRanges();s.addRange(range);$('#copyNote').textContent='Select Copy to save this address.'}
